@@ -1,0 +1,32 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { experience } from '../data/experience.mjs';
+
+// The button appears once a public resume is saved as public/resume.pdf
+const hasResume = existsSync('public/resume.pdf');
+const sections = experience.filter((s) => s.items.length);
+---
+<Base title="Experience" description="Henry Tyler's leadership, competitions and activities, with a resume download.">
+  <div class="pagehead">
+    <h1>Experience</h1>
+    {hasResume
+      ? <a class="button" href="/resume.pdf" download="Henry-Tyler-resume.pdf">Download my resume (PDF)</a>
+      : <p class="ph">Resume download goes here</p>}
+  </div>
+  {sections.map((s) => (
+    <section class="ledger">
+      <h2>{s.section}</h2>
+      <ul>
+        {s.items.map((i) => (
+          <li>
+            <h3>{i.title}</h3>
+            <span class:list={['muted', { ph: i.dates === 'Dates here' }]}>{i.dates}</span>
+            {i.where && <p class="muted">{i.where}</p>}
+            <p class:list={{ ph: i.details.endsWith('here') }}>{i.details}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

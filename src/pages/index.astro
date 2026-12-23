@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../posts.mjs';
+import { SCHOOL } from '../config.mjs';
+
+const posts = (await publishedPosts()).slice(0, 3);
+// To add an economics write-up later, add one entry here.
+const featured = [
+  { title: 'DECA and FBLA chapters', note: 'Not chartered yet' },
+  { title: 'AI assistants for planning, studying, and fitness', note: '' },
+];
+---
+<Base home description={`Henry Tyler, a student at ${SCHOOL} in Las Vegas interested in economics and finance.`}>
+  <Hero slot="hero" />
+  <section>
+    <h2>Featured work</h2>
+    <div class="work">
+      {featured.map((f) => (
+        <article>
+          <div class="pic ph">Photo here</div>
+          <h3>{f.title}</h3>
+          <p class="ph">Details about this here</p>
+          {f.note && <p class="muted">{f.note}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+  <section>
+    <h2>Updates</h2>
+    <PostList posts={posts} />
+    <p class="more"><a href="/updates/">All updates</a></p>
+  </section>
+</Base>

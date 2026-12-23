@@ -1,0 +1,24 @@
+---
+import { formatDate } from '../posts.mjs';
+const { posts, full = false, level = 'h3' } = Astro.props;
+const H = level;
+---
+{posts.length === 0 && <p class="ph">Posts show here once you publish one</p>}
+<ul class="rows">
+  {await Promise.all(posts.map(async (post) => {
+    const { title, date, label, summary } = post.data;
+    const writing = label === 'Writing';
+    // News is readable right in the list; Writing links to its own page
+    const Content = !writing && full ? (await (await import('astro:content')).render(post)).Content : null;
+    return (
+      <li data-label={label}>
+        <span class="muted">{formatDate(date)}</span>
+        <div>
+          <H>{writing ? <a href={`/updates/${post.id}/`}>{title}</a> : title}</H>
+          {Content ? <Content /> : <p>{summary}</p>}
+        </div>
+        <span class="muted">{label}</span>
+      </li>
+    );
+  }))}
+</ul>

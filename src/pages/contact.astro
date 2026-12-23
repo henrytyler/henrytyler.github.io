@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../config.mjs';
+---
+<Base title="Contact" description="How to reach Henry Tyler about research opportunities.">
+  <div class="pagehead"><h1>Contact</h1></div>
+  <p class="line">I'd like to hear about research opportunities.</p>
+  <p class="bigmail"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+  <button type="button" class="button" id="copy" data-email={EMAIL}>Copy email address</button>
+  <p role="status" id="copied"></p>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy')!;
+  const status = document.querySelector('#copied')!;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.email!);
+      status.textContent = 'Copied.';
+    } catch {
+      status.textContent = 'Copy did not work. Select the address above instead.';
+    }
+  });
+</script>

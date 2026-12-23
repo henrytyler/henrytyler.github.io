@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/syne';
+import '@fontsource-variable/manrope';
+import '../styles.css';
+import { NAME, EMAIL, PHOTO_CREDIT } from '../config.mjs';
+
+const { title, description, home = false } = Astro.props;
+const fullTitle = title ? `${title} | ${NAME}` : NAME;
+const here = Astro.url.pathname;
+const links = [['Experience', '/experience/'], ['Updates', '/updates/'], ['Contact', '/contact/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(here, Astro.site)} />
+    <meta property="og:image" content={new URL('/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class:list={['top', { over: home }]} aria-label="Main">
+      {!home && <a class="home" href="/">{NAME}</a>}
+      <ul>
+        {links.map(([label, href]) => (
+          <li><a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <slot name="hero" />
+    <main id="main"><slot /></main>
+    <footer class:list={{ short: here.startsWith('/contact') }}>
+      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <p>I'd like to hear about research opportunities.</p>
+      {home && <small>Photo by {PHOTO_CREDIT} on Unsplash</small>}
+    </footer>
+  </body>
+</html>

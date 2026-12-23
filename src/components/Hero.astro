@@ -1,0 +1,32 @@
+---
+import { NAME, SCHOOL, PHOTO } from '../config.mjs';
+const wide = `${PHOTO}?w=2400&q=85&fm=webp`;
+const narrow = `${PHOTO}?w=1200&q=80&fm=webp`;
+---
+<header class="hero">
+  <h1 class="sr">{NAME}</h1>
+  <!-- Photo, then name, then the High Roller and Eiffel Tower drawn again so the name sits behind them -->
+  <svg class="wide" viewBox="0 0 945 630" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The Las Vegas Strip at night">
+    <defs>
+      <mask id="front" maskUnits="userSpaceOnUse" x="0" y="0" width="945" height="630">
+        <ellipse cx="515" cy="173" rx="58" ry="73" fill="none" stroke="#fff" stroke-width="10" />
+        <path fill="#fff" d="M875 75L879 100L885 110L886 130L882 136L885 200L892 285L899 345L912 372L920 400L800 400L826 372L848 332L860 285L868 200L869 136L865 130L866 110L872 100Z" />
+      </mask>
+    </defs>
+    <image href={wide} width="945" height="630" />
+    <text x="205" y="158" font-size="112" textLength="720" lengthAdjust="spacingAndGlyphs" aria-hidden="true">{NAME}</text>
+    <image href={wide} width="945" height="630" mask="url(#front)" />
+  </svg>
+  <div class="narrow">
+    <img src={narrow} alt="The Las Vegas Strip at night" />
+    <p class="bigname" aria-hidden="true">{NAME}</p>
+  </div>
+</header>
+<div class="intro">
+  <div class="shot ph">Headshot here</div>
+  <div>
+    <p class="line">Student at {SCHOOL} in Las Vegas, interested in economics and finance.</p>
+    <p class="ph">Brief description here</p>
+  </div>
+  <p class="actions"><a href="/contact/">Contact me</a><a href="/experience/">Resume</a></p>
+</div>
